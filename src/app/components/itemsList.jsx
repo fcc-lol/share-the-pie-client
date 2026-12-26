@@ -125,6 +125,9 @@ const ItemsList = ({
     };
 
     socket.on("connect", handleConnect);
+    // The socket may have connected before this effect ran. Without this, the
+    // guest would never join and would be stuck on "Please wait...".
+    if (socket.connected) handleConnect();
     socket.on("itemsStatusChanged", handleItemsStatusChanged);
     socket.on("tipAmountChanged", handleTipAmountChanged);
     socket.on("sessionMembersChanged", handleSessionMembersChanged);
